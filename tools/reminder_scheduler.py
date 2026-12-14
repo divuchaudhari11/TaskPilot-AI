@@ -1,5 +1,6 @@
 
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from apscheduler.schedulers.background import BackgroundScheduler
 
@@ -7,6 +8,8 @@ from database.db import get_connection
 
 
 _scheduler = None
+
+INDIA_TIMEZONE = ZoneInfo("Asia/Kolkata")
 
 
 def initialize_notification_table():
@@ -32,12 +35,14 @@ def initialize_notification_table():
 
 
 def check_due_reminders():
-    """Find due reminders and create notifications only once."""
+    """Find due reminders using Indian Standard Time."""
 
     conn = get_connection()
     cursor = conn.cursor()
 
-    current_time = datetime.now().strftime("%Y-%m-%d %H:%M")
+    current_time = datetime.now(
+        INDIA_TIMEZONE
+    ).strftime("%Y-%m-%d %H:%M")
 
     cursor.execute("""
         SELECT id, title, reminder_time
@@ -76,7 +81,9 @@ def start_scheduler():
 
     initialize_notification_table()
 
-    _scheduler = BackgroundScheduler()
+    _scheduler = BackgroundScheduler(
+        timezone=INDIA_TIMEZONE
+    )
 
     _scheduler.add_job(
         check_due_reminders,
@@ -88,6 +95,7 @@ def start_scheduler():
     )
 
     _scheduler.start()
+
 
 def get_unread_notifications():
     """Return all unread reminder notifications."""
