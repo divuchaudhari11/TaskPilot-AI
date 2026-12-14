@@ -1,0 +1,28 @@
+
+# Virtual Environment
+venv/
+env/
+
+# Environment Variables / API Keys
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Database
+*.db
+*.sqlite3
+
+# Generated Files
+generated_files/
+
+# Backup Files
+tools/ai_agent_backup.py
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
