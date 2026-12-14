@@ -1,8 +1,13 @@
 # 🧭 TaskPilot AI – Intelligent Productivity Agent
 
-An intelligent AI-powered productivity assistant built with Google Gemini and Streamlit. TaskPilot AI understands user requests, selects appropriate tools, and performs tasks through automated tool execution.
+An intelligent AI-powered productivity assistant built with **Google Gemini** and **Streamlit**. TaskPilot AI understands user requests, selects appropriate tools, and performs tasks through automated tool execution.
 
-## 🚀 Project Overview
+## 🚀 Live Demo
+
+**Try TaskPilot AI:**  
+https://taskpilot-ai-vmt5hfjxeqgdwu5td9w82c.streamlit.app/
+
+## 📌 Project Overview
 
 TaskPilot AI is an AI agent designed to simplify everyday productivity. Unlike a basic chatbot, it can use multiple tools to perform real actions such as managing tasks, creating reminders, performing calculations, searching the web, and generating text files.
 
@@ -12,7 +17,7 @@ It also tracks tool execution history and provides analytics to monitor agent pe
 
 - 🤖 **AI Agent:** Intelligent decision-making powered by Google Gemini.
 - 📝 **Task Management:** Create, view, and complete tasks.
-- ⏰ **Smart Reminders:** Create reminders with automatic notifications.
+- ⏰ **Smart Reminders:** Schedule reminders with automatic notifications.
 - 🧮 **Calculator:** Perform mathematical calculations.
 - 🌐 **Web Search:** Search for online information.
 - 📄 **File Generator:** Generate and save text files.
@@ -20,6 +25,7 @@ It also tracks tool execution history and provides analytics to monitor agent pe
 - 📈 **Analytics Dashboard:** Monitor tool performance and usage statistics.
 - 🔄 **Multi-Tool Execution:** Execute multiple tools for a single request.
 - 🛡️ **Error Handling:** Handle tool failures and temporary API errors.
+- ☁️ **Cloud Deployment:** Access the application online through Streamlit Community Cloud.
 
 ## 🛠️ Technologies Used
 
@@ -32,6 +38,7 @@ It also tracks tool execution history and provides analytics to monitor agent pe
 | APScheduler | Automatic reminder scheduling |
 | DuckDuckGo Search | Web search |
 | Git & GitHub | Version control |
+| Streamlit Community Cloud | Cloud deployment |
 
 ## 📂 Project Structure
 
@@ -138,9 +145,10 @@ TaskPilot AI maintains tool execution records, including:
 
 ## 🔐 Security
 
-- API keys are stored in environment variables.
+- API keys are stored in environment variables or Streamlit Secrets.
 - `.env` files are excluded through `.gitignore`.
 - Local database files are excluded from Git tracking.
+- API keys should never be committed to GitHub.
 
 ## 🔮 Future Enhancements
 
@@ -148,14 +156,15 @@ TaskPilot AI maintains tool execution records, including:
 - Google Calendar integration
 - Gmail integration
 - Advanced AI planning
-- Cloud deployment
 - User authentication
 
 ## 👨‍💻 Author
 
 **Divesh Chaudhari**
 
-GitHub: [@divuchaudhari11](https://github.com/divuchaudhari11)
+GitHub: https://github.com/divuchaudhari11
+
+Project Repository: https://github.com/divuchaudhari11/TaskPilot-AI
 
 ## ⭐ Support
 
