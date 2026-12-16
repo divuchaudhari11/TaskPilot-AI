@@ -133,7 +133,9 @@ def start_scheduler():
         next_run_time=datetime.now(INDIA_TIMEZONE)
     )
 
-    _scheduler.start()
+    if not _scheduler.running:
+        _scheduler.start()
+    
 
     logger.info(
         "Reminder scheduler started successfully."
