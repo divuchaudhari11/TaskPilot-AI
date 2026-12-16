@@ -15,6 +15,10 @@ from tools.tool_history import (
     get_tool_history,
     get_tool_analytics
 )
+from tools.google_integration import (
+    handle_google_callback,
+    show_google_integration_page
+)
 
 
 # ================= PAGE CONFIGURATION =================
@@ -37,6 +41,9 @@ if "page" not in st.session_state:
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
+
+# Process Google OAuth redirect.
+handle_google_callback()
 
 
 # ================= LOAD DATA =================
@@ -272,6 +279,7 @@ with st.sidebar:
         "My Tasks": "▤  My Tasks",
         "Reminders": "◷  Reminders",
         "Tools": "◈  AI Tools",
+        "Google Integrations": "🔗  Google Integrations",
         "Tool History": "◉  Tool History",
         "Analytics": "📊  Analytics"
     }
@@ -644,6 +652,16 @@ elif st.session_state.page == "Tools":
             "Generates and saves text files."
         ),
         (
+            "📅",
+            "Google Calendar",
+            "Creates and views Google Calendar events."
+        ),
+        (
+            "📧",
+            "Gmail",
+            "Searches messages and creates email drafts."
+        ),
+        (
             "📊",
             "Tool Analytics",
             "Tracks execution history and performance."
@@ -668,6 +686,13 @@ elif st.session_state.page == "Tools":
             )
 
             st.write("")
+
+
+# ================= GOOGLE INTEGRATIONS =================
+
+elif st.session_state.page == "Google Integrations":
+
+    show_google_integration_page()
 
 
 # ================= TOOL EXECUTION HISTORY =================

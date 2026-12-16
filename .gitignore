@@ -26,3 +26,4 @@ tools/ai_agent_backup.py
 
 # Logs
 *.log
+.streamlit/secrets.toml
